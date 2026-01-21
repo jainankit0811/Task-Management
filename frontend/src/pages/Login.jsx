@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { loginUser } from '../services/api';
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -13,26 +14,28 @@ const Login = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const { email, password } = formData;
 
-        // Simple validation
         if (!email || !password) {
             setError('Please enter both email and password');
             return;
         }
 
-        // Auth logic: Validate against localStorage
-        const users = JSON.parse(localStorage.getItem('users') || '[]');
-        const user = users.find((u) => u.email === email && u.password === password);
+        try {
+            setError('');
+            const response = await loginUser({ email, password });
+            const { data } = response.data;
 
-        if (user) {
+            localStorage.setItem('token', data.token);
             localStorage.setItem('isLoggedIn', 'true');
-            localStorage.setItem('currentUser', JSON.stringify({ name: user.name, email: user.email }));
+            localStorage.setItem('currentUser', JSON.stringify({ name: data.user.name, email: data.user.email }));
+
             navigate('/tasks');
-        } else {
-            setError('Invalid email or password');
+        } catch (err) {
+            const message = err.response?.data?.message || 'Login failed. Please check your credentials.';
+            setError(message);
         }
     };
 

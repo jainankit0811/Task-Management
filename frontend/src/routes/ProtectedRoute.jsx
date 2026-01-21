@@ -1,14 +1,10 @@
 import { Navigate } from 'react-router-dom';
 
-/**
- * ProtectedRoute component
- * Checks if the user is logged in via localStorage
- * If not logged in, redirects to the login page
- */
 const ProtectedRoute = ({ children }) => {
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const hasToken = Boolean(localStorage.getItem('token'));
 
-    if (!isLoggedIn) {
+    if (!isLoggedIn || !hasToken) {
         return <Navigate to="/login" replace />;
     }
 

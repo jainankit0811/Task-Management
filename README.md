@@ -2,7 +2,7 @@
 
 A full-stack Task Management application built with the MERN stack (MongoDB, Express, React, Node.js). This application features user authentication and complete CRUD operations for tasks.
 
-## 🚀 Features
+## Features
 
 ### **Frontend**
 - **User Authentication**: Login and Signup pages with JWT-based protection.
@@ -19,7 +19,7 @@ A full-stack Task Management application built with the MERN stack (MongoDB, Exp
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend**: React (Vite), React Router DOM, Axios, Lucide React (optional icons).
 - **Backend**: Node.js, Express.js.
@@ -28,7 +28,7 @@ A full-stack Task Management application built with the MERN stack (MongoDB, Exp
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Task-Management-Web-Application/
@@ -50,7 +50,7 @@ Task-Management-Web-Application/
 
 ---
 
-## ⚙️ Getting Started
+## Getting Started
 
 ### **1. Backend Setup**
 1. Navigate to the `backend` directory:
@@ -92,7 +92,7 @@ Task-Management-Web-Application/
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### **Authentication**
 | Method | Endpoint | Description |
@@ -111,5 +111,5 @@ Task-Management-Web-Application/
 
 ---
 
-## 📝 License
+## License
 This project is licensed under the ISC License.

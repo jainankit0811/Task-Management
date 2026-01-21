@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { registerUser } from '../services/api';
 
 const Signup = () => {
     const [formData, setFormData] = useState({
@@ -14,30 +15,29 @@ const Signup = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const { name, email, password } = formData;
 
-        // Simple validation
         if (!name || !email || !password) {
             setError('All fields are required');
             return;
         }
 
-        // Auth logic: Save to localStorage
-        const users = JSON.parse(localStorage.getItem('users') || '[]');
-        const userExists = users.some((user) => user.email === email);
+        try {
+            setError('');
+            const response = await registerUser({ name, email, password });
+            const { data } = response.data;
 
-        if (userExists) {
-            setError('User already exists');
-            return;
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', JSON.stringify({ name: data.user.name, email: data.user.email }));
+
+            navigate('/tasks');
+        } catch (err) {
+            const message = err.response?.data?.message || 'Signup failed. Please try again.';
+            setError(message);
         }
-
-        users.push({ name, email, password });
-        localStorage.setItem('users', JSON.stringify(users));
-
-        alert('Account created successfully! Please login.');
-        navigate('/login');
     };
 
     return (

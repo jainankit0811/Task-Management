@@ -5,6 +5,15 @@ import { hashPassword, matchPassword } from '../utils/passwordUtils.js';
 const generateToken = (userId) =>
   jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
+const setAuthCookie = (res, token) => {
+  res.cookie('token', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+};
+
 export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -27,6 +36,7 @@ export const register = async (req, res) => {
     const hashedPassword = await hashPassword(password);
     const user = await User.create({ name, email, password: hashedPassword });
     const token = generateToken(user._id);
+    setAuthCookie(res, token);
 
     res.status(201).json({
       success: true,
@@ -77,6 +87,7 @@ export const login = async (req, res) => {
     }
 
     const token = generateToken(user._id);
+    setAuthCookie(res, token);
 
     res.status(200).json({
       success: true,

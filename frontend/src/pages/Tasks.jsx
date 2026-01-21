@@ -9,6 +9,7 @@ const Tasks = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [user, setUser] = useState(null);
+    const [statusFilter, setStatusFilter] = useState('all');
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -27,7 +28,7 @@ const Tasks = () => {
                 setTasks(response.data.data);
             }
         } catch (err) {
-            setError('Failed to fetch tasks. Make sure the backend is running at http://localhost:5000');
+            setError('Failed to fetch tasks.');
             console.error(err);
         } finally {
             setLoading(false);
@@ -81,6 +82,10 @@ const Tasks = () => {
         navigate('/login');
     };
 
+    const filteredTasks = statusFilter === 'all'
+        ? tasks
+        : tasks.filter(task => task.status === statusFilter);
+
     return (
         <div className="tasks-page">
             <header className="tasks-header">
@@ -100,14 +105,29 @@ const Tasks = () => {
                     </section>
 
                     <section className="task-section-right">
-                        <h2>Your Tasks</h2>
+                        <div className="tasks-header-section">
+                            <h2>Your Tasks</h2>
+                            <div className="filter-group">
+                                <label htmlFor="status-filter">Filter by Status:</label>
+                                <select
+                                    id="status-filter"
+                                    value={statusFilter}
+                                    onChange={(e) => setStatusFilter(e.target.value)}
+                                    className="status-filter"
+                                >
+                                    <option value="all">All Tasks</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
                         {loading ? (
                             <div className="loading">Loading tasks...</div>
                         ) : error ? (
                             <div className="error-card">{error}</div>
                         ) : (
                             <TaskList
-                                tasks={tasks}
+                                tasks={filteredTasks}
                                 onUpdate={handleUpdateTask}
                                 onDelete={handleDeleteTask}
                                 onToggleStatus={handleToggleStatus}
