@@ -2,6 +2,12 @@
 
 A full-stack Task Management application built with the MERN stack (MongoDB, Express, React, Node.js). This application features user authentication and complete CRUD operations for tasks.
 
+## Demo
+- **Video walkthrough**: https://drive.google.com/file/d/12c_k5DVXqwbQKQEUGl-fzBTdVTE2B9mr/view?usp=sharing
+
+## Screenshots
+- Tasks dashboard: ![Task dashboard](frontend/public/Screenshot%202026-01-21%20114455.png)
+
 ## Features
 
 ### **Frontend**
